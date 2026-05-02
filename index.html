@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agence Web Premium | Création sur mesure</title>
+    <meta name="description" content="Nous créons des sites web qui transforment vos visiteurs en clients. Sites vitrines, e-commerce, landing pages — 100% sur mesure.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables & Reset */
+        :root {
+            --bg-color: #050505;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --neon-purple: #8b5cf6;
+            --neon-blue: #3b82f6;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --gradient: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Typography */
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin-bottom: 1rem; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 3rem; text-align: center; }
+        p { color: var(--text-muted); line-height: 1.6; }
+
+        /* Gradients & Glows */
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-bg {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            background: var(--neon-purple);
+            filter: blur(150px);
+            opacity: 0.15;
+            border-radius: 50%;
+            z-index: -1;
+            top: -10%;
+            left: -10%;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.6);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+        }
+        .btn-secondary:hover {
+            border-color: var(--text-main);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Layout & Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; }
+
+        /* Grids */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem; }
+
+        /* Services */
+        .service-icon { font-size: 2.5rem; margin-bottom: 1rem; display: inline-block; }
+
+        /* Process */
+        .process-step { position: relative; }
+        .process-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--glass-border);
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            opacity: 0.5;
+        }
+        .process-alert {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid var(--neon-purple);
+            padding: 1.5rem;
+            margin-top: 3rem;
+            border-radius: 0 10px 10px 0;
+            font-weight: 600;
+        }
+
+        /* Stats */
+        .stat-item h3 { font-size: 3rem; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* Form */
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .form-control:focus { border-color: var(--neon-purple); }
+        textarea.form-control { resize: vertical; min-height: 120px; }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .payment-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass-bg);
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        .footer-content { margin-bottom: 2rem; }
+
+        /* Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section { padding: 4rem 1rem; }
+            .hero-btns { flex-direction: column; width: 100%; }
+            .hero-btns .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <nav>
+        <div class="logo">AGENCE<span class="text-gradient">.</span></div>
+        <a href="#devis" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Devis rapide</a>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+        <h1 class="reveal">Nous créons des sites web qui <span class="text-gradient">transforment vos visiteurs</span> en clients.</h1>
+        <p class="reveal">Sites vitrines, e-commerce, landing pages — 100% sur mesure pour une présence en ligne qui marque les esprits.</p>
+        <div class="hero-btns reveal">
+            <a href="#devis" class="btn btn-primary">👉 Demander un devis</a>
+            <a href="#portfolio" class="btn btn-secondary">Voir nos réalisations</a>
+        </div>
+    </section>
+
+    <!-- 2. SECTION SERVICES -->
+    <section id="services">
+        <h2 class="reveal">Nos <span class="text-gradient">Expertises</span></h2>
+        <div class="grid-3">
+            <div class="glass-card reveal">
+                <span class="service-icon">🌐</span>
+                <h3>Sites Vitrines</h3>
+                <br>
+                <p>Présentez votre entreprise avec un design premium qui inspire confiance et modernité.</p>
+            </div>
+            <div class="glass-card reveal">
+                <span class="service-icon">🛒</span>
+                <h3>E-commerce</h3>
+                <br>
+                <p>Des boutiques en ligne optimisées pour la conversion, rapides et sécurisées.</p>
+            </div>
+            <div class="glass-card reveal">
+                <span class="service-icon">🎯</span>
+                <h3>Landing Pages</h3>
+                <br>
+                <p>Des pages ultra-ciblées conçues spécifiquement pour maximiser vos taux de conversion.</p>
+            </div>
+            <div class="glass-card reveal">
+                <span class="service-icon">✨</span>
+                <h3>Refonte de Site</h3>
+                <br>
+                <p>Modernisez votre ancien site avec les dernières technologies et tendances UX/UI.</p>
+            </div>
+            <div class="glass-card reveal">
+                <span class="service-icon">🚀</span>
+                <h3>Optimisation SEO</h3>
+                <br>
+                <p>Une architecture technique pensée pour dominer les résultats de recherche Google.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECTION PROCESSUS -->
+    <section id="processus">
+        <h2 class="reveal">Notre <span class="text-gradient">Méthode</span></h2>
+        <div class="grid-3">
+            <div class="glass-card process-step reveal">
+                <div class="process-number">01</div>
+                <h3>Prise de contact</h3><br>
+                <p>Vous nous parlez de votre vision. Nous écoutons et analysons vos besoins spécifiques.</p>
+            </div>
+            <div class="glass-card process-step reveal">
+                <div class="process-number">02</div>
+                <h3>Devis sur mesure</h3><br>
+                <p>Nous vous proposons une stratégie et un chiffrage précis, sans frais cachés.</p>
+            </div>
+            <div class="glass-card process-step reveal">
+                <div class="process-number">03</div>
+                <h3>Développement</h3><br>
+                <p>Création du design, intégration et développement avec des technologies de pointe.</p>
+            </div>
+            <div class="glass-card process-step reveal">
+                <div class="process-number">04</div>
+                <h3>Tests & Ajustements</h3><br>
+                <p>Phase de révision ensemble pour s'assurer que le site dépasse vos attentes.</p>
+            </div>
+            <div class="glass-card process-step reveal">
+                <div class="process-number">05</div>
+                <h3>Lancement</h3><br>
+                <p>Mise en ligne, configuration finale et livraison des clés de votre nouveau site.</p>
+            </div>
+        </div>
+        <div class="process-alert reveal">
+            👉 Chaque projet est unique. Nous ne proposons aucun prix fixe préconçu — uniquement sur devis personnalisé.
+        </div>
+    </section>
+
+    <!-- 4. SECTION PORTFOLIO -->
+    <section id="portfolio">
+        <h2 class="reveal">Nos <span class="text-gradient">Réalisations</span></h2>
+        <div class="grid-2">
+            <!-- Remplacer les div par de vraies images en production -->
+            <div class="glass-card reveal" style="padding: 0; overflow: hidden;">
+                <div style="height: 300px; background: linear-gradient(45deg, #1a1a1a, #2a2a2a); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--glass-border);">
+                    <span style="color: var(--text-muted);">Mockup E-commerce Mode</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3>Boutique Maison Aura</h3>
+                    <p>E-commerce sur mesure avec parcours d'achat fluidifié.</p>
+                </div>
+            </div>
+            <div class="glass-card reveal" style="padding: 0; overflow: hidden;">
+                <div style="height: 300px; background: linear-gradient(45deg, #1a1a1a, #2a2a2a); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--glass-border);">
+                    <span style="color: var(--text-muted);">Mockup Application SaaS</span>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <h3>TechFlow Solutions</h3>
+                    <p>Landing page de conversion B2B avec animations 3D.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECTION CONFIANCE -->
+    <section id="confiance">
+        <div class="glass-card reveal">
+            <div class="grid-3 text-center" style="text-align: center;">
+                <div class="stat-item">
+                    <h3>+150</h3>
+                    <p>Sites Web Créés</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99%</h3>
+                    <p>Clients Satisfaits</p>
+                </div>
+                <div class="stat-item">
+                    <h3>-30j</h3>
+                    <p>Temps de Livraison Moyen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SECTION DEVIS & 7. PAIEMENT -->
+    <section id="devis">
+        <h2 class="reveal">Demander un <span class="text-gradient">Devis Personnalisé</span></h2>
+        <div class="grid-2">
+            <div class="reveal">
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">Parlez-nous de votre projet.</h3>
+                <p style="margin-bottom: 2rem;">Remplissez le formulaire, notre équipe technique l'analysera en profondeur.</p>
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;">
+                    <span style="font-size: 1.5rem;">⚡</span>
+                    <p style="color: white; font-weight: 600; margin: 0;">Réponse garantie sous 24h</p>
+                </div>
+                
+                <h4 style="margin-bottom: 1rem;">Moyens de paiement acceptés</h4>
+                <div class="payment-methods" style="justify-content: flex-start;">
+                    <div class="payment-badge">💳 Carte Bancaire</div>
+                    <div class="payment-badge">🔵 PayPal</div>
+                    <div class="payment-badge">🏦 Virement Bancaire</div>
+                    <div class="payment-badge">⏳ Paiement en plusieurs fois</div>
+                </div>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem;">👉 Paiement 100% sécurisé et transparent.</p>
+            </div>
+
+            <div class="glass-card reveal">
+                <!-- FORMULAIRE FONCTIONNEL RELIÉ À VOTRE EMAIL -->
+                <form action="https://formsubmit.co/hawknspro@gmail.com" method="POST">
+                    
+                    <!-- Champs cachés pour FormSubmit -->
+                    <input type="hidden" name="_subject" value="Nouveau devis depuis le site web !">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label>Nom ou Entreprise</label>
+                        <input type="text" name="Nom" class="form-control" required placeholder="Ex: Jean Dupont">
+                    </div>
+                    <div class="form-group">
+                        <label>Adresse Email</label>
+                        <input type="email" name="Email" class="form-control" required placeholder="contact@votre-domaine.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Type de projet</label>
+                        <select name="Type de projet" class="form-control" required style="background-color: #111;">
+                            <option value="">Sélectionnez...</option>
+                            <option value="Site Vitrine">Site Vitrine</option>
+                            <option value="E-commerce">E-commerce</option>
+                            <option value="Landing Page">Landing Page</option>
+                            <option value="Refonte">Refonte de site</option>
+                        </select>
+                    </div>
+                    <!-- CHANGEMENT : Champ texte pour le budget -->
+                    <div class="form-group">
+                        <label>Budget personnalisé estimé</label>
+                        <input type="text" name="Budget" class="form-control" required placeholder="Ex: 2500€, ou 'à définir'">
+                    </div>
+                    <div class="form-group">
+                        <label>Message (Détails du projet)</label>
+                        <textarea name="Message" class="form-control" required placeholder="Décrivez votre vision, vos objectifs..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo mb-4">AGENCE<span class="text-gradient">.</span></div>
+            <p>Agence de création digitale sur mesure.</p>
+        </div>
+        <!-- CHANGEMENT : Uniquement votre email -->
+        <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; color: var(--text-muted);">
+            <a href="mailto:hawknspro@gmail.com" style="transition: color 0.3s; font-size: 1.1rem; font-weight: 600;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--text-muted)'">
+                ✉️ hawknspro@gmail.com
+            </a>
+        </div>
+        <p style="font-size: 0.8rem;">&copy; 2026 Agence. Tous droits réservés.</p>
+    </footer>
+
+    <!-- JS pour les animations fluides au scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, {
+                threshold: 0.1, 
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
